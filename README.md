@@ -4,7 +4,7 @@ cs2 Font Changer for Windows and Linux
 Theres already another one i know but like this one runs on linux too.
 Made by me and my best best friend claude
 
-I have no idea what im doing on github honestly so like yeah
+I have no idea what im doing on github honestly so like yeah.
 If cs2 update breaks and i still play the game ill fix
 
 Windows:
