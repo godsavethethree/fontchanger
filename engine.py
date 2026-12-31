@@ -41,7 +41,10 @@ WINDOWS = os.name == "nt"
 DATA_HOME = Path((os.environ.get("LOCALAPPDATA") if WINDOWS
                   else os.environ.get("XDG_DATA_HOME"))
                  or Path.home() / ".local/share")
-BACKUP_ROOT = DATA_HOME / "cs2-font-tool"
+# Everything the app saves lives next to it, so deleting the folder removes it.
+APP_DIR = Path(sys.executable if getattr(sys, "frozen", False)
+               else __file__).resolve().parent
+BACKUP_ROOT = APP_DIR / "data"
 
 
 class Fail(Exception):
@@ -204,7 +207,7 @@ def make_backup(cs2, backup, added):
 
 # ---------- font and XML ----------
 
-def name_table_family(font):
+def name_table_family(font, preferred=16):
     """Read the family name from the font itself (Windows has no fc-query)."""
     data = font.read_bytes()
     try:
@@ -223,7 +226,7 @@ def name_table_family(font):
                 text = data[begin:begin + length].decode(
                     "utf-16-be" if platform == 3 else "mac_roman", "replace")
                 english = (platform, lang) in ((3, 0x409), (1, 0))
-                rank = (not english, name_id != 16, platform != 3)
+                rank = (not english, name_id != preferred, platform != 3)
                 names.setdefault(rank, text)
         return names[min(names)]
     except (struct.error, KeyError, ValueError):
