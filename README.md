@@ -19,7 +19,7 @@ _All data is kept within the folder._
 
 **Linux:**
 - Download latest release (or put "Font Changer.pyw" and "engine.py" in the same folder, the other needed folders will create themselves)
-- Install python3, tkinter, and fontconfig if you dont already have them
+- Install python3, tkinter, and fontconfig if you dont already have them _(the odds of you not already having fontconfig are deathly low but if you get "fc-query not found" then thats the issue)_
 - Open a terminal in the app folder and run `python3 "Font Changer.pyw"`
 - boom
 
